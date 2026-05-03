@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    :root {
+    --marine-blue: #02295a;
+    --purplish-blue: #483eff;
+    --pastel-blue: #bee2fd;
+    --white: #ffffff;
+    --cool-gray: #9699ab;
+    --light-blue: #eff5ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Ubuntu', sans-serif;
+    background-color: var(--light-blue);
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    background: var(--white);
+    width: 900px;
+    height: 580px;
+    border-radius: 15px;
+    display: flex;
+    padding: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+}
+
+/* LEFT SIDEBAR */
+.left {
+    position: relative;
+    width: 275px;
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.steps-overlay {
+    position: relative;
+    z-index: 2;
+    padding: 40px 30px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    color: var(--white);
+}
+
+.circle {
+    width: 33px;
+    height: 33px;
+    border: 1px solid var(--white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    font-weight: 700;
+}
+.step.active .circle{
+  background-color: var(--pastel-blue);
+  color: var(--marine-blue);
+  border-radius: var(--pastel-blue);
+}
+.step-text span{
+  font-size: 14px;
+  opacity: 0.7;
+}
+.step-text p{
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 1px;
+}
+.right{
+  flex: 1;
+  padding: 40px 80px;
+  display: flex;
+  flex-direction: column;
+}
+h1{
+  color: var(--marine-blue);
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.header p{
+  color: var(--cool-gray);
+  margin-bottom: 35px;
+}
+.int{
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 25px;
+}
+.int label{
+font-size: 14px;
+color: var(--marine-blue);
+margin-bottom: 7px;
+}
+.int input{
+  padding: 12px;
+  border: 1px solid #d6d9d6;
+  border-radius: 8px;
+  font-size: 16px;
+  color: var(--marine-blue);
+  font-weight: 500;
+}
+.footer{
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}.next-btn{
+  background-color: var(--marine-blue);
+  color: var(--white);
+  border: none;
+  padding: 14px 25px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 16px;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+        <div class="box">
+            <div class="left">
+                <img src="assets/images/bg-sidebar-desktop.svg" class="bg-img">
+                
+                <div class="steps-overlay">
+                    <div class="step active">
+                        <div class="circle">1</div>
+                        <div class="step-text">
+                            <span>STEP 1</span>
+                            <p>YOUR INFO</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="circle">2</div>
+                        <div class="step-text">
+                            <span>STEP 2</span>
+                            <p>SELECT PLAN</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="circle">3</div>
+                        <div class="step-text">
+                            <span>STEP 3</span>
+                            <p>ADD-ONS</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="circle">4</div>
+                        <div class="step-text">
+                            <span>STEP 4</span>
+                            <p>SUMMARY</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right">
+                <div class="header">
+                    <h1>Personal info</h1>
+                    <p>Please provide your name, email address, and phone number.</p>
+                </div>
+
+                <form id="form">
+                    <div class="int">
+                        <label>Name</label>
+                        <input type="text" id="name" placeholder="e.g. Stephen King" required>
+                    </div>
+
+                    <div class="int">
+                        <label>Email Address</label>
+                        <input type="email" id="email" placeholder="e.g. stephenking@lorem.com" required>
+                    </div>
+
+                    <div class="int">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" placeholder="e.g. +1 234 567 890" required>
+                    </div>
+
+                    <div class="footer">
+                        <button type="submit" class="next-btn">Next Step</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+  
+</body>
+<script>
+  const form = document.getElementById('form');
+  const steps = document.querySelectorAll('.step');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    console.log("Name:",
+      document.getElementById('name').value);
+      console.log("Email",
+        document.getElementById('email').value);
+
+    
+        steps[0].classList.remove('active');
+        steps[1].classList.add('active');
+
+        alert("Step 1 Complete! Proceeding to Plan Selection.");
+  });
+</script>
+</html>
